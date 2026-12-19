@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "scenario_id": "format_world_01",
+  "target_id": "tower_a",
+  "routes": {
+    "round_trip": [[1, 1], [2, 1], [3, 1], [2, 1], [1, 1]],
+    "restricted": [[1, 1], [2, 1], [3, 1], [4, 1], [3, 1], [2, 1], [1, 1]],
+    "missed": [[1, 1], [2, 1], [1, 1]],
+    "wrong_start": [[2, 1], [3, 1], [2, 1], [1, 1]],
+    "no_return": [[1, 1], [2, 1], [3, 1], [2, 1]],
+    "outside": [[1, 1], [0, 1], [-1, 1], [0, 1], [1, 1], [2, 1], [3, 1], [2, 1], [1, 1]],
+    "jump": [[1, 1], [3, 1], [2, 1], [1, 1]],
+    "empty": [],
+    "revisit": [[1, 1], [2, 1], [3, 1], [2, 1], [3, 1], [2, 1], [1, 1]]
+  },
+  "cases": {
+    "valid": {
+      "title": "Valid round trip",
+      "route": "round_trip",
+      "expected": {"failed_checks": [], "battery_remaining": 14},
+      "reason": "Four moves and one inspection cost six units."
+    },
+    "distance_exact": {
+      "title": "Distance exactly at the limit",
+      "route": "round_trip",
+      "maximum_moves": 4,
+      "expected": {"failed_checks": [], "battery_remaining": 14},
+      "reason": "The four-move route fits a four-move cap."
+    },
+    "distance": {
+      "title": "One move over the distance limit",
+      "route": "round_trip",
+      "maximum_moves": 3,
+      "expected": {"failed_checks": ["within_distance_limit"], "battery_remaining": 14},
+      "reason": "The same four-move route exceeds a three-move cap."
+    },
+    "battery_exact": {
+      "title": "Battery exactly at the reserve",
+      "route": "round_trip",
+      "minimum_battery_reserve": 14,
+      "expected": {"failed_checks": [], "battery_remaining": 14},
+      "reason": "The route finishes with 14 units, which meets the required reserve of 14."
+    },
+    "battery": {
+      "title": "One battery unit below the reserve",
+      "route": "round_trip",
+      "minimum_battery_reserve": 15,
+      "expected": {"failed_checks": ["preserves_reserve"], "battery_remaining": 14},
+      "reason": "The route finishes with 14 units, one below the required 15."
+    },
+    "revisit": {
+      "title": "Visits tower A twice",
+      "route": "revisit",
+      "minimum_battery_reserve": 12,
+      "expected": {"failed_checks": [], "battery_remaining": 12},
+      "reason": "Six moves and one inspection leave 12 units. The second visit has no inspection charge."
+    },
+    "restricted": {
+      "title": "Enters a restricted cell",
+      "route": "restricted",
+      "expected": {"failed_checks": ["avoids_restricted_cells"], "battery_remaining": 12},
+      "reason": "The candidate enters the restricted cell [4, 1]."
+    },
+    "missed": {
+      "title": "Misses the target",
+      "route": "missed",
+      "expected": {"failed_checks": ["visits_requested_targets"], "battery_remaining": 18},
+      "reason": "The route turns around before tower A and incurs no inspection charge."
+    },
+    "wrong_start": {
+      "title": "Starts away from home",
+      "route": "wrong_start",
+      "expected": {"failed_checks": ["starts_at_home"], "battery_remaining": 15},
+      "reason": "The first coordinate is [2, 1], one cell from home."
+    },
+    "no_return": {
+      "title": "Stops before returning home",
+      "route": "no_return",
+      "expected": {"failed_checks": ["returns_home"], "battery_remaining": 15},
+      "reason": "The final coordinate is [2, 1], one cell from home."
+    },
+    "outside": {
+      "title": "Steps outside the map",
+      "route": "outside",
+      "expected": {"failed_checks": ["within_bounds"], "battery_remaining": 10},
+      "reason": "The candidate takes a step to [-1, 1]."
+    },
+    "jump": {
+      "title": "Skips a grid cell",
+      "route": "jump",
+      "expected": {"failed_checks": ["adjacent_moves"], "battery_remaining": 15},
+      "reason": "The first transition jumps from [1, 1] to [3, 1]."
+    },
+    "empty": {
+      "title": "Empty route",
+      "route": "empty",
+      "expected": {"failed_checks": ["route_shape"], "battery_remaining": null},
+      "reason": "A candidate needs at least one coordinate before any other check can run."
+    }
+  }
+}

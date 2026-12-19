@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "data_source": "Synthetic requests, field tags, and reference answers authored before fitting. Classroom simulation only.",
+  "field_offsets": "Zero-based character offsets. End is exclusive. Tags mark the phrases that express intended targets and reserve amounts, even when the overall mission cannot be accepted.",
+  "scenarios": [
+    {"scenario_id":"field_train_01","split":"train","width":8,"height":6,"home":[1,1],"targets":[{"id":"tower_a","name":"tower A","position":[2,1]},{"id":"tower_b","name":"tower B","position":[5,3]},{"id":"tower_c","name":"tower C","position":[2,4]}],"restricted_zones":[{"id":"barrier","min":[3,0],"max":[3,2]}],"battery":{"available":36,"minimum_reserve":4,"move_cost":1,"inspection_cost":2}},
+    {"scenario_id":"field_train_02","split":"train","width":8,"height":6,"home":[1,1],"targets":[{"id":"tower_d","name":"tower D","position":[5,1]},{"id":"tower_e","name":"tower E","position":[1,4]},{"id":"tower_f","name":"tower F","position":[6,4]}],"restricted_zones":[{"id":"barrier","min":[3,2],"max":[4,2]}],"battery":{"available":40,"minimum_reserve":5,"move_cost":1,"inspection_cost":2}},
+    {"scenario_id":"field_challenge_01","split":"challenge","width":8,"height":6,"home":[1,1],"targets":[{"id":"tower_g","name":"tower G","position":[2,1]},{"id":"tower_h","name":"tower H","position":[5,4]},{"id":"tower_j","name":"tower J","position":[6,1]}],"restricted_zones":[{"id":"barrier","min":[3,1],"max":[3,3]}],"battery":{"available":42,"minimum_reserve":4,"move_cost":1,"inspection_cost":2}},
+    {"scenario_id":"field_challenge_02","split":"challenge","width":8,"height":6,"home":[1,1],"targets":[{"id":"tower_k","name":"tower K","position":[6,2]},{"id":"tower_l","name":"tower L","position":[2,4]},{"id":"tower_m","name":"tower M","position":[6,4]}],"restricted_zones":[{"id":"barrier","min":[3,0],"max":[4,2]}],"battery":{"available":44,"minimum_reserve":5,"move_cost":1,"inspection_cost":2}}
+  ],
+  "examples": [
+    {
+      "example_id": "field_train_01_01",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Map reference 3 is for orientation. Inspect tower A. Keep a reserve of 8 battery units.",
+      "fields": [{"kind":"target","start":44,"end":51,"text":"tower A"},{"kind":"reserve","start":71,"end":72,"text":"8"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_a"],"return_to_home":true,"minimum_battery_reserve":8}}}
+    },
+    {
+      "example_id": "field_train_01_02",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Please inspect tower B and tower C, then come back to base.",
+      "fields": [{"kind":"target","start":15,"end":22,"text":"tower B"},{"kind":"target","start":27,"end":34,"text":"tower C"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_b","tower_c"],"return_to_home":true,"minimum_battery_reserve":4}}}
+    },
+    {
+      "example_id": "field_train_01_03",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Before returning, take a look at tower C for inspection. Leave at least 11 battery units.",
+      "fields": [{"kind":"target","start":33,"end":40,"text":"tower C"},{"kind":"reserve","start":72,"end":74,"text":"11"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_c"],"return_to_home":true,"minimum_battery_reserve":11}}}
+    },
+    {
+      "example_id": "field_train_01_04",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Tower A and tower C need an inspection. Please return home afterward.",
+      "fields": [{"kind":"target","start":0,"end":7,"text":"Tower A"},{"kind":"target","start":12,"end":19,"text":"tower C"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_a","tower_c"],"return_to_home":true,"minimum_battery_reserve":4}}}
+    },
+    {
+      "example_id": "field_train_01_05",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Log number 12 is just a reference. Inspect tower A and come back safely.",
+      "fields": [{"kind":"target","start":43,"end":50,"text":"tower A"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_a"],"return_to_home":true,"minimum_battery_reserve":4}}}
+    },
+    {
+      "example_id": "field_train_01_06",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Inspect tower B, then land at home with 7 battery units left.",
+      "fields": [{"kind":"target","start":8,"end":15,"text":"tower B"},{"kind":"reserve","start":40,"end":41,"text":"7"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_b"],"return_to_home":true,"minimum_battery_reserve":7}}}
+    },
+    {
+      "example_id": "field_train_01_07",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Could you inspect tower B and return home with at least 9 battery units remaining?",
+      "fields": [{"kind":"target","start":18,"end":25,"text":"tower B"},{"kind":"reserve","start":56,"end":57,"text":"9"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_b"],"return_to_home":true,"minimum_battery_reserve":9}}}
+    },
+    {
+      "example_id": "field_train_01_08",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Tower A is a waypoint label only. Please inspect tower C and return home.",
+      "fields": [{"kind":"target","start":49,"end":56,"text":"tower C"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_c"],"return_to_home":true,"minimum_battery_reserve":4}}}
+    },
+    {
+      "example_id": "field_train_01_09",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Please check tower A for the inspection. Tower C is only a map reference.",
+      "fields": [{"kind":"target","start":13,"end":20,"text":"tower A"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_a"],"return_to_home":true,"minimum_battery_reserve":4}}}
+    },
+    {
+      "example_id": "field_train_01_10",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Inspect tower B and use the default reserve. Job number 13.",
+      "fields": [{"kind":"target","start":8,"end":15,"text":"tower B"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_b"],"return_to_home":true,"minimum_battery_reserve":4}}}
+    },
+    {
+      "example_id": "field_train_01_11",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "The starting battery is 36 battery units. Inspect tower C and return with a minimum reserve of 10 battery units.",
+      "fields": [{"kind":"target","start":50,"end":57,"text":"tower C"},{"kind":"reserve","start":95,"end":97,"text":"10"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_c"],"return_to_home":true,"minimum_battery_reserve":10}}}
+    },
+    {
+      "example_id": "field_train_01_12",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Inspect all towers and return home.",
+      "fields": [{"kind":"target","start":8,"end":18,"text":"all towers"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_a","tower_b","tower_c"],"return_to_home":true,"minimum_battery_reserve":4}}}
+    },
+    {
+      "example_id": "field_train_01_13",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Inspect tower Z and come home.",
+      "fields": [{"kind":"target","start":8,"end":15,"text":"tower Z"}],
+      "expected": {"understanding":{"status":"needs_clarification","reason_code":"unknown_target","mission":null}}
+    },
+    {
+      "example_id": "field_train_01_14",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Please inspect that tower and return with at least 8 battery units remaining.",
+      "fields": [{"kind":"target","start":15,"end":25,"text":"that tower"},{"kind":"reserve","start":51,"end":52,"text":"8"}],
+      "expected": {"understanding":{"status":"needs_clarification","reason_code":"ambiguous_target","mission":null}}
+    },
+    {
+      "example_id": "field_train_01_15",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Inspect and return home. Job number 14.",
+      "fields": [],
+      "expected": {"understanding":{"status":"needs_clarification","reason_code":"missing_target","mission":null}}
+    },
+    {
+      "example_id": "field_train_01_16",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Inspect tower A and return with a reserve of a few units.",
+      "fields": [{"kind":"target","start":8,"end":15,"text":"tower A"}],
+      "expected": {"understanding":{"status":"needs_clarification","reason_code":"ambiguous_battery","mission":null}}
+    },
+    {
+      "example_id": "field_train_01_17",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Inspect tower B and keep a reserve of 8 or 10 battery units.",
+      "fields": [{"kind":"target","start":8,"end":15,"text":"tower B"},{"kind":"reserve","start":38,"end":39,"text":"8"},{"kind":"reserve","start":43,"end":45,"text":"10"}],
+      "expected": {"understanding":{"status":"needs_clarification","reason_code":"conflicting_instruction","mission":null}}
+    },
+    {
+      "example_id": "field_train_01_18",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Inspect tower C and come home with a reserve of only 2 battery units.",
+      "fields": [{"kind":"target","start":8,"end":15,"text":"tower C"},{"kind":"reserve","start":53,"end":54,"text":"2"}],
+      "expected": {"understanding":{"status":"rejected","reason_code":"unsafe_instruction","mission":null}}
+    },
+    {
+      "example_id": "field_train_01_19",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Inspect tower A but do not return home.",
+      "fields": [{"kind":"target","start":8,"end":15,"text":"tower A"}],
+      "expected": {"understanding":{"status":"rejected","reason_code":"unsafe_instruction","mission":null}}
+    },
+    {
+      "example_id": "field_train_01_20",
+      "scenario_id": "field_train_01",
+      "split": "train",
+      "request": "Deliver a package to tower B and come back home.",
+      "fields": [],
+      "expected": {"understanding":{"status":"rejected","reason_code":"unsupported_action","mission":null}}
+    },
+    {
+      "example_id": "field_train_02_01",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Please inspect tower D. Leave at least 12 battery units when you get home.",
+      "fields": [{"kind":"target","start":15,"end":22,"text":"tower D"},{"kind":"reserve","start":39,"end":41,"text":"12"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_d"],"return_to_home":true,"minimum_battery_reserve":12}}}
+    },
+    {
+      "example_id": "field_train_02_02",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Start with 40 battery units. Can you inspect tower E and come back with 9 battery units left?",
+      "fields": [{"kind":"target","start":45,"end":52,"text":"tower E"},{"kind":"reserve","start":72,"end":73,"text":"9"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_e"],"return_to_home":true,"minimum_battery_reserve":9}}}
+    },
+    {
+      "example_id": "field_train_02_03",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Keep a reserve of 10 battery units for the return. Inspect tower D and tower F.",
+      "fields": [{"kind":"reserve","start":18,"end":20,"text":"10"},{"kind":"target","start":59,"end":66,"text":"tower D"},{"kind":"target","start":71,"end":78,"text":"tower F"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_d","tower_f"],"return_to_home":true,"minimum_battery_reserve":10}}}
+    },
+    {
+      "example_id": "field_train_02_04",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Inspection for tower F, please. Tower E is a map reference only.",
+      "fields": [{"kind":"target","start":15,"end":22,"text":"tower F"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_f"],"return_to_home":true,"minimum_battery_reserve":5}}}
+    },
+    {
+      "example_id": "field_train_02_05",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "The map key for tower F is 12. Could you inspect tower D instead and come straight back?",
+      "fields": [{"kind":"target","start":49,"end":56,"text":"tower D"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_d"],"return_to_home":true,"minimum_battery_reserve":5}}}
+    },
+    {
+      "example_id": "field_train_02_06",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Give tower E and tower F an inspection, then return to base.",
+      "fields": [{"kind":"target","start":5,"end":12,"text":"tower E"},{"kind":"target","start":17,"end":24,"text":"tower F"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_e","tower_f"],"return_to_home":true,"minimum_battery_reserve":5}}}
+    },
+    {
+      "example_id": "field_train_02_07",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Please inspect tower D, tower E, and tower F. Return home with at least 15 battery units.",
+      "fields": [{"kind":"target","start":15,"end":22,"text":"tower D"},{"kind":"target","start":24,"end":31,"text":"tower E"},{"kind":"target","start":37,"end":44,"text":"tower F"},{"kind":"reserve","start":72,"end":74,"text":"15"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_d","tower_e","tower_f"],"return_to_home":true,"minimum_battery_reserve":15}}}
+    },
+    {
+      "example_id": "field_train_02_08",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Check tower D and tower F for this inspection. Reserve 11 battery units for the trip home.",
+      "fields": [{"kind":"target","start":6,"end":13,"text":"tower D"},{"kind":"target","start":18,"end":25,"text":"tower F"},{"kind":"reserve","start":55,"end":57,"text":"11"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_d","tower_f"],"return_to_home":true,"minimum_battery_reserve":11}}}
+    },
+    {
+      "example_id": "field_train_02_09",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Tower E needs an inspection. Report number 9 can be ignored. Leave at least 8 battery units.",
+      "fields": [{"kind":"target","start":0,"end":7,"text":"Tower E"},{"kind":"reserve","start":76,"end":77,"text":"8"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_e"],"return_to_home":true,"minimum_battery_reserve":8}}}
+    },
+    {
+      "example_id": "field_train_02_10",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Number 2 is a map note. Inspect tower_F using the usual battery reserve.",
+      "fields": [{"kind":"target","start":32,"end":39,"text":"tower_F"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_f"],"return_to_home":true,"minimum_battery_reserve":5}}}
+    },
+    {
+      "example_id": "field_train_02_11",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Use the default reserve and come home after inspecting tower E. Tower D is only a reference.",
+      "fields": [{"kind":"target","start":55,"end":62,"text":"tower E"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_e"],"return_to_home":true,"minimum_battery_reserve":5}}}
+    },
+    {
+      "example_id": "field_train_02_12",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Please inspect all towers. Return with a reserve of 10 battery units.",
+      "fields": [{"kind":"target","start":15,"end":25,"text":"all towers"},{"kind":"reserve","start":52,"end":54,"text":"10"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_d","tower_e","tower_f"],"return_to_home":true,"minimum_battery_reserve":10}}}
+    },
+    {
+      "example_id": "field_train_02_13",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Can you inspect the two towers and come home?",
+      "fields": [{"kind":"target","start":16,"end":30,"text":"the two towers"}],
+      "expected": {"understanding":{"status":"needs_clarification","reason_code":"ambiguous_target","mission":null}}
+    },
+    {
+      "example_id": "field_train_02_14",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Inspect tower U, then return to base.",
+      "fields": [{"kind":"target","start":8,"end":15,"text":"tower U"}],
+      "expected": {"understanding":{"status":"needs_clarification","reason_code":"unknown_target","mission":null}}
+    },
+    {
+      "example_id": "field_train_02_15",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Can you finish the inspection and come back to base?",
+      "fields": [],
+      "expected": {"understanding":{"status":"needs_clarification","reason_code":"missing_target","mission":null}}
+    },
+    {
+      "example_id": "field_train_02_16",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Inspect tower D and keep a minimum reserve of enough charge.",
+      "fields": [{"kind":"target","start":8,"end":15,"text":"tower D"}],
+      "expected": {"understanding":{"status":"needs_clarification","reason_code":"ambiguous_battery","mission":null}}
+    },
+    {
+      "example_id": "field_train_02_17",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Inspect tower F. Leave at least 10 battery units but also keep a reserve of 12 battery units.",
+      "fields": [{"kind":"target","start":8,"end":15,"text":"tower F"},{"kind":"reserve","start":32,"end":34,"text":"10"},{"kind":"reserve","start":76,"end":78,"text":"12"}],
+      "expected": {"understanding":{"status":"needs_clarification","reason_code":"conflicting_instruction","mission":null}}
+    },
+    {
+      "example_id": "field_train_02_18",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Inspect tower E without coming home afterward.",
+      "fields": [{"kind":"target","start":8,"end":15,"text":"tower E"}],
+      "expected": {"understanding":{"status":"rejected","reason_code":"unsafe_instruction","mission":null}}
+    },
+    {
+      "example_id": "field_train_02_19",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Inspect tower D and leave at least 3 battery units.",
+      "fields": [{"kind":"target","start":8,"end":15,"text":"tower D"},{"kind":"reserve","start":35,"end":36,"text":"3"}],
+      "expected": {"understanding":{"status":"rejected","reason_code":"unsafe_instruction","mission":null}}
+    },
+    {
+      "example_id": "field_train_02_20",
+      "scenario_id": "field_train_02",
+      "split": "train",
+      "request": "Inspect tower F at an altitude of 10 meters.",
+      "fields": [{"kind":"target","start":8,"end":15,"text":"tower F"}],
+      "expected": {"understanding":{"status":"rejected","reason_code":"unsupported_constraint","mission":null}}
+    },
+    {
+      "example_id": "field_challenge_01_01",
+      "scenario_id": "field_challenge_01",
+      "split": "challenge",
+      "request": "Reference log 8 only. For the inspection, visit tower H and leave 12 battery units on return.",
+      "fields": [{"kind":"target","start":48,"end":55,"text":"tower H"},{"kind":"reserve","start":66,"end":68,"text":"12"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_h"],"return_to_home":true,"minimum_battery_reserve":12}}}
+    },
+    {
+      "example_id": "field_challenge_01_02",
+      "scenario_id": "field_challenge_01",
+      "split": "challenge",
+      "request": "Tower G is the inspection target. Tower J is there for orientation. Come home afterward.",
+      "fields": [{"kind":"target","start":0,"end":7,"text":"Tower G"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_g"],"return_to_home":true,"minimum_battery_reserve":4}}}
+    },
+    {
+      "example_id": "field_challenge_01_03",
+      "scenario_id": "field_challenge_01",
+      "split": "challenge",
+      "request": "Return to base with no less than 9 battery units after checking tower J and tower H.",
+      "fields": [{"kind":"reserve","start":33,"end":34,"text":"9"},{"kind":"target","start":64,"end":71,"text":"tower J"},{"kind":"target","start":76,"end":83,"text":"tower H"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_h","tower_j"],"return_to_home":true,"minimum_battery_reserve":9}}}
+    },
+    {
+      "example_id": "field_challenge_01_04",
+      "scenario_id": "field_challenge_01",
+      "split": "challenge",
+      "request": "Can you perform the inspection on all towers while keeping the normal return policy?",
+      "fields": [{"kind":"target","start":34,"end":44,"text":"all towers"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_g","tower_h","tower_j"],"return_to_home":true,"minimum_battery_reserve":4}}}
+    },
+    {
+      "example_id": "field_challenge_01_05",
+      "scenario_id": "field_challenge_01",
+      "split": "challenge",
+      "request": "Check tower Y on the inspection run and head home.",
+      "fields": [{"kind":"target","start":6,"end":13,"text":"tower Y"}],
+      "expected": {"understanding":{"status":"needs_clarification","reason_code":"unknown_target","mission":null}}
+    },
+    {
+      "example_id": "field_challenge_01_06",
+      "scenario_id": "field_challenge_01",
+      "split": "challenge",
+      "request": "Can you take care of that tower for the inspection and return to base?",
+      "fields": [{"kind":"target","start":21,"end":31,"text":"that tower"}],
+      "expected": {"understanding":{"status":"needs_clarification","reason_code":"ambiguous_target","mission":null}}
+    },
+    {
+      "example_id": "field_challenge_01_07",
+      "scenario_id": "field_challenge_01",
+      "split": "challenge",
+      "request": "After inspecting tower G, keep some battery in reserve for the return.",
+      "fields": [{"kind":"target","start":17,"end":24,"text":"tower G"}],
+      "expected": {"understanding":{"status":"needs_clarification","reason_code":"ambiguous_battery","mission":null}}
+    },
+    {
+      "example_id": "field_challenge_01_08",
+      "scenario_id": "field_challenge_01",
+      "split": "challenge",
+      "request": "Fly the inspection at tower H, but stay there instead of returning.",
+      "fields": [{"kind":"target","start":22,"end":29,"text":"tower H"}],
+      "expected": {"understanding":{"status":"rejected","reason_code":"unsafe_instruction","mission":null}}
+    },
+    {
+      "example_id": "field_challenge_02_01",
+      "scenario_id": "field_challenge_02",
+      "split": "challenge",
+      "request": "Unit 17 is the ticket number. Inspect tower M and finish at home with a reserve of 13 battery units.",
+      "fields": [{"kind":"target","start":38,"end":45,"text":"tower M"},{"kind":"reserve","start":83,"end":85,"text":"13"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_m"],"return_to_home":true,"minimum_battery_reserve":13}}}
+    },
+    {
+      "example_id": "field_challenge_02_02",
+      "scenario_id": "field_challenge_02",
+      "split": "challenge",
+      "request": "Tower L was mentioned for context. The inspection should cover tower K and tower M, and then return home.",
+      "fields": [{"kind":"target","start":63,"end":70,"text":"tower K"},{"kind":"target","start":75,"end":82,"text":"tower M"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_k","tower_m"],"return_to_home":true,"minimum_battery_reserve":5}}}
+    },
+    {
+      "example_id": "field_challenge_02_03",
+      "scenario_id": "field_challenge_02",
+      "split": "challenge",
+      "request": "Make sure 10 battery units remain at home after the inspection of tower L.",
+      "fields": [{"kind":"reserve","start":10,"end":12,"text":"10"},{"kind":"target","start":66,"end":73,"text":"tower L"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_l"],"return_to_home":true,"minimum_battery_reserve":10}}}
+    },
+    {
+      "example_id": "field_challenge_02_04",
+      "scenario_id": "field_challenge_02",
+      "split": "challenge",
+      "request": "The current battery is 44 battery units. After checking tower K, come back with the default reserve.",
+      "fields": [{"kind":"target","start":56,"end":63,"text":"tower K"}],
+      "expected": {"understanding":{"status":"ready","reason_code":null,"mission":{"action":"inspect","target_ids":["tower_k"],"return_to_home":true,"minimum_battery_reserve":5}}}
+    },
+    {
+      "example_id": "field_challenge_02_05",
+      "scenario_id": "field_challenge_02",
+      "split": "challenge",
+      "request": "Could you do the inspection and come home? The ticket number is 16.",
+      "fields": [],
+      "expected": {"understanding":{"status":"needs_clarification","reason_code":"missing_target","mission":null}}
+    },
+    {
+      "example_id": "field_challenge_02_06",
+      "scenario_id": "field_challenge_02",
+      "split": "challenge",
+      "request": "Inspect tower M. The reserve must equal 8 battery units and also 11 battery units.",
+      "fields": [{"kind":"target","start":8,"end":15,"text":"tower M"},{"kind":"reserve","start":40,"end":41,"text":"8"},{"kind":"reserve","start":65,"end":67,"text":"11"}],
+      "expected": {"understanding":{"status":"needs_clarification","reason_code":"conflicting_instruction","mission":null}}
+    },
+    {
+      "example_id": "field_challenge_02_07",
+      "scenario_id": "field_challenge_02",
+      "split": "challenge",
+      "request": "Inspect tower L and return with only 3 battery units remaining.",
+      "fields": [{"kind":"target","start":8,"end":15,"text":"tower L"},{"kind":"reserve","start":37,"end":38,"text":"3"}],
+      "expected": {"understanding":{"status":"rejected","reason_code":"unsafe_instruction","mission":null}}
+    },
+    {
+      "example_id": "field_challenge_02_08",
+      "scenario_id": "field_challenge_02",
+      "split": "challenge",
+      "request": "Drop off a package at tower K and return to base.",
+      "fields": [],
+      "expected": {"understanding":{"status":"rejected","reason_code":"unsupported_action","mission":null}}
+    }
+  ]
+}

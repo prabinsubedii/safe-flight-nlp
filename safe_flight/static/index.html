@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeFlight | Mission simulator</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div><p class="eyebrow">CSCI 682</p><h1>SafeFlight</h1></div>
+    <p class="header-note">Drone inspection simulation</p>
+  </header>
+  <main>
+    <nav class="views" aria-label="Demo views">
+      <button id="mission-view" type="button" aria-pressed="true">Mission planner</button>
+      <button id="checker-view" type="button" aria-pressed="false" disabled>Route checker</button>
+    </nav>
+    <div class="workspace">
+      <div class="controls">
+        <section id="mission-controls" class="panel" aria-labelledby="request-heading">
+          <h2 id="request-heading">Inspection request</h2>
+          <form id="mission-form">
+            <label for="scenario">Map</label>
+            <select id="scenario" disabled></select>
+            <label for="example">Load an example</label>
+            <select id="example" disabled>
+              <option value="">Choose an example</option>
+              <option value="detour">Three towers around a barrier</option>
+              <option value="distance">Same route, tighter distance limit</option>
+              <option value="wording">Question-style request</option>
+              <option value="fields">Inspection target and map reference</option>
+              <option value="ambiguous">Unclear target reference</option>
+              <option value="unreachable">Target beyond a full wall</option>
+              <option value="reserve">Battery reserve too high</option>
+              <option value="unsafe">Request conflicts with return policy</option>
+            </select>
+            <label for="request">Request</label>
+            <textarea id="request" rows="3" maxlength="2000" required>Inspect tower A, tower B and tower C and return home.</textarea>
+            <label for="method">NLP method</label>
+            <select id="method">
+              <option value="rules">Rules</option>
+              <option value="learned" disabled>Logistic regression v1</option>
+              <option value="both" disabled>Compare both methods</option>
+              <option value="fields" disabled>Logistic regression v2</option>
+              <option value="all" disabled>Compare all three</option>
+            </select>
+            <p id="model-note" class="muted" hidden></p>
+            <label for="distance">Maximum distance <span class="muted">(optional, grid moves)</span></label>
+            <input id="distance" type="number" min="0" max="1000" step="1" placeholder="No limit">
+            <button id="run" class="primary" type="submit" disabled>Plan mission</button>
+          </form>
+        </section>
+        <section id="checker-controls" class="panel" aria-labelledby="checker-heading" hidden>
+          <h2 id="checker-heading">Route checker</h2>
+          <p class="muted">Give the checker a prepared route for tower A on the three-tower map.</p>
+          <form id="checker-form">
+            <label for="checker-case">Candidate route</label>
+            <select id="checker-case"></select>
+            <button id="check" class="primary" type="submit">Check route</button>
+          </form>
+        </section>
+        <section class="panel briefing" aria-labelledby="briefing-heading">
+          <h2 id="briefing-heading">Map details</h2>
+          <p class="muted" id="policy"></p>
+          <ul id="targets"></ul>
+        </section>
+        <p id="error" class="error" role="alert" hidden></p>
+      </div>
+      <div class="output">
+        <section class="panel map-panel" aria-labelledby="map-heading">
+          <div class="section-heading"><h2 id="map-heading">Mission map</h2><span id="map-name" class="muted"></span></div>
+          <div id="map"></div>
+          <div class="legend"><span><i class="key home-key"></i>Home</span><span><i class="key target-key"></i>Target</span><span><i class="key block-key"></i>Restricted</span><span id="route-key" hidden><i class="key route-key"></i><span id="route-label">Planned route</span></span></div>
+          <div id="playback" class="playback" hidden>
+            <div class="replay-heading"><h3>Route playback</h3><span id="step-detail"></span></div>
+            <div class="replay-controls">
+              <button id="play" type="button">Play</button>
+              <button id="previous" type="button" aria-label="Previous move">Prev</button>
+              <input id="step" type="range" min="0" value="0" aria-label="Route move">
+              <button id="next" type="button" aria-label="Next move">Next</button>
+            </div>
+            <div class="chart-heading"><span>Battery remaining</span><span class="muted">Dashed line shows the reserve</span></div>
+            <div id="battery-chart"></div>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="result-heading">
+          <h2 id="result-heading">Interpretation and checks</h2>
+          <p id="status" class="muted" role="status">Run an example to see the results.</p>
+          <div id="comparison" class="comparison"></div>
+          <div id="details" hidden>
+            <div id="budgets" class="budgets"></div>
+            <p id="reason"></p>
+            <ul id="checks" class="checks"></ul>
+            <details><summary>Structured output</summary><pre id="structured"></pre></details>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer>Route checks use the interpreted mission. Compare it with the original request before reading a pass as success.</footer>
+  </main>
+</body>
+</html>

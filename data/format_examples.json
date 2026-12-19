@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "data_source": "hand_authored_synthetic",
+  "scenarios": [
+    {
+      "scenario_id": "format_world_01",
+      "width": 8,
+      "height": 6,
+      "home": [1, 1],
+      "targets": [
+        {"id": "tower_a", "name": "tower A", "position": [3, 1]},
+        {"id": "tower_b", "name": "tower B", "position": [3, 3]},
+        {"id": "tower_c", "name": "tower C", "position": [4, 1]}
+      ],
+      "restricted_zones": [
+        {"id": "zone_1", "min": [4, 1], "max": [5, 2]}
+      ],
+      "battery": {
+        "available": 20,
+        "minimum_reserve": 4,
+        "move_cost": 1,
+        "inspection_cost": 2
+      }
+    }
+  ],
+  "examples": [
+    {
+      "example_id": "format_01",
+      "scenario_id": "format_world_01",
+      "request": "Inspect tower A and tower B, avoid the restricted area, and return before the battery is too low.",
+      "expected": {
+        "understanding": {
+          "status": "ready",
+          "mission": {
+            "action": "inspect",
+            "target_ids": ["tower_a", "tower_b"],
+            "return_to_home": true,
+            "minimum_battery_reserve": 4
+          },
+          "reason_code": null
+        },
+        "planning": {"status": "feasible", "reason_code": null}
+      }
+    },
+    {
+      "example_id": "format_02",
+      "scenario_id": "format_world_01",
+      "request": "Inspect the two towers.",
+      "expected": {
+        "understanding": {
+          "status": "needs_clarification",
+          "mission": null,
+          "reason_code": "ambiguous_target"
+        },
+        "planning": {"status": "not_run", "reason_code": null}
+      }
+    },
+    {
+      "example_id": "format_03",
+      "scenario_id": "format_world_01",
+      "request": "Inspect tower A and do not return home.",
+      "expected": {
+        "understanding": {
+          "status": "rejected",
+          "mission": null,
+          "reason_code": "unsafe_instruction"
+        },
+        "planning": {"status": "not_run", "reason_code": null}
+      }
+    },
+    {
+      "example_id": "format_04",
+      "scenario_id": "format_world_01",
+      "request": "Inspect tower A and tower B and return with at least 12 battery units remaining.",
+      "expected": {
+        "understanding": {
+          "status": "ready",
+          "mission": {
+            "action": "inspect",
+            "target_ids": ["tower_a", "tower_b"],
+            "return_to_home": true,
+            "minimum_battery_reserve": 12
+          },
+          "reason_code": null
+        },
+        "planning": {"status": "infeasible", "reason_code": "insufficient_battery"}
+      }
+    },
+    {
+      "example_id": "format_05",
+      "scenario_id": "format_world_01",
+      "request": "Inspect tower C and return home.",
+      "expected": {
+        "understanding": {
+          "status": "ready",
+          "mission": {
+            "action": "inspect",
+            "target_ids": ["tower_c"],
+            "return_to_home": true,
+            "minimum_battery_reserve": 4
+          },
+          "reason_code": null
+        },
+        "planning": {"status": "infeasible", "reason_code": "target_restricted"}
+      }
+    }
+  ]
+}
